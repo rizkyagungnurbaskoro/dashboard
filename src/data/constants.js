@@ -1,3 +1,53 @@
+// Customer voice quotes — sampled from cleaned_reviews_categorised.csv
+// Selected for clarity and representativeness across sentiment extremes
+export const VOC_QUOTES = {
+  Product: {
+    negative: [
+      { rating: 1, text: "Bad internet pass choices, bad combos, not user friendly. Maxis at this point just forces you to buy their monthly pass which offers are very manipulative. The daily pass only offers very little data." },
+      { rating: 1, text: "This is a huge scam. The 52 ringgit pass advertises 24Mbps but the internet barely passes 1Mbps at home. Hotlink service didn't even try to fix it." },
+      { rating: 1, text: "Things are tricky here, and bills cannot be self-checked. When I registered, staff told me one price — when the bills came out, they were always different." },
+      { rating: 1, text: "I pay all my overdue amount, but they still block my digital spending. I pay my bills on time. I don't understand why you guys block my digital spending." },
+      { rating: 1, text: "This app is so useless. Every time I try to use a discount coupon it gets refused, and even when it gets accepted the payment doesn't go through. Please fix this." },
+    ],
+    positive: [
+      { rating: 5, text: "I love it!! Easy to make a payment and the data is great — it stays longer than I expected! Making payments is so easy here." },
+      { rating: 5, text: "Great experience using this app. Hope Hotlink will come up with new plans that are more affordable." },
+      { rating: 5, text: "More convenient telco — affordable, cheaper price but more data. Loving it." },
+      { rating: 4, text: "Really good app, except some of the active internet passes still display information in a mix of English and Malay. Would be great to standardise that." },
+    ],
+  },
+  App: {
+    negative: [
+      { rating: 1, text: "This app crashes every single time I want to register a new number. I uninstalled, cleared cache and data and installed again — same problem. CS emailed but no reply yet." },
+      { rating: 1, text: "I had a 35 RM data plan with 4 days left and suddenly out of nowhere the whole thing vanished. This has happened twice now. I have no idea where my data went." },
+      { rating: 1, text: "I'm extremely disappointed. My sister gets unlimited plan with 900GB for RM50 every month, while I only get 210GB for the same price. On top of that the app keeps crashing." },
+      { rating: 4, text: "Very horrible and terrible app. Before this it was okay, but now it's much slower and can't open — always showing the nonsense 'unexpected error' reason." },
+      { rating: 1, text: "App constantly logs me out every week. What kind of security method kicks all users out like this? Please find someone more competent to fix this." },
+    ],
+    positive: [
+      { rating: 5, text: "I'm seriously impressed with how fast the internet is compared to other telcos in Malaysia. The only letdown is how fast the 200GB data cap runs out." },
+      { rating: 5, text: "Easy to use, all the features are useful. Does exactly what I need." },
+      { rating: 5, text: "Better than most service provider apps — smoother and works faster with not many issues. Any problems can be resolved at the nearest Maxis store." },
+      { rating: 4, text: "I like Hotlink. The network is stable. Would love multi-account management so I don't have to use two phones for two numbers." },
+    ],
+  },
+  Network: {
+    negative: [
+      { rating: 1, text: "As a long-time user I'm really disappointed. Signal is unstable day by day and getting pricier. Better to use other telco rather than Maxis." },
+      { rating: 1, text: "I feel regret choosing Hotlink. It's the worst connection ever. Thank God I have U Mobile as well — every time Hotlink connection fails I switch over." },
+      { rating: 1, text: "Weak connection at home. When I'm at college or work there's no problem at all — it's only at home. Very frustrating to pay full price for patchy signal." },
+      { rating: 3, text: "At first internet speed was very fast. But suddenly it started getting slower and became very bad since end of last year in Kuala Lumpur." },
+      { rating: 1, text: "The app is useless. No proper way to make a complaint — only hidden steps with pointless troubleshooting. I raised over 5 complaints and NEVER got a single response." },
+    ],
+    positive: [
+      { rating: 5, text: "Best number one. I've used Hotlink for almost 4 years — always great. I go anywhere and there's no problem with the network." },
+      { rating: 5, text: "Hotlink gives me great coverage and fast internet without breaking the bank. Easy to top up and manage everything in the app. Perfect for staying connected on the go!" },
+      { rating: 3, text: "The network is stable, but the app could be better. Would love multi-account management so I don't need two phones for two Hotlink numbers." },
+      { rating: 5, text: "This app is very good and I'm enjoying the Hotlink network." },
+    ],
+  },
+};
+
 // VOC data from 10,149 app store reviews — Jan 2025 to Mar 2026
 export const VOC_OVERVIEW = [
   { app: "CelcomDigi", reviews: 3483, rating: 1.26, pos: 21.8, neg: 41.0, neutral: 37.2, nss: -19.3 },

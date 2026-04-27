@@ -15,6 +15,32 @@ export default function ActionPage() {
         <div className="data-badge">Based on 234,807 VOB surveys + 10,149 VOC reviews — Jan 2025 to Mar 2026</div>
       </div>
 
+      {/* Layer 1: Context — what this page is and how to read it */}
+      <p className="narrative">
+        The following actions are derived from the VOC and VOB analysis across all four categories — Product, App, Network, and Competitive. They are prioritised by <strong>severity of the data signal</strong> and <strong>impact on NPS</strong>. Critical items require immediate investigation. High priority items should be addressed this quarter. Monitor items are performing above threshold but have structural risks that could escalate.
+      </p>
+
+      {/* Layer 2: Landscape — summary strip showing the shape of the action list */}
+      <div className="summary-strip">
+        <div className="summary-strip-item">
+          <div className="summary-strip-count" style={{ color: 'var(--red)' }}>{critical.length}</div>
+          <div className="summary-strip-label">Critical</div>
+        </div>
+        <div className="summary-strip-item">
+          <div className="summary-strip-count" style={{ color: 'var(--amber)' }}>{high.length}</div>
+          <div className="summary-strip-label">High</div>
+        </div>
+        <div className="summary-strip-item">
+          <div className="summary-strip-count" style={{ color: 'var(--green)' }}>{monitor.length}</div>
+          <div className="summary-strip-label">Monitor</div>
+        </div>
+        <div style={{ borderLeft: '1px solid var(--border)', paddingLeft: 24, display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div className="summary-strip-count" style={{ color: 'var(--text)' }}>{NBA_ACTIONS.length}</div>
+          <div className="summary-strip-label">Total Actions</div>
+        </div>
+      </div>
+
+      {/* Layer 3: Evidence — the action cards */}
       {/* CRITICAL */}
       <div className="section">
         <div className="section-label">CRITICAL — ADDRESS IMMEDIATELY</div>
@@ -39,6 +65,7 @@ export default function ActionPage() {
 
       <div className="divider" />
 
+      {/* Layer 4: Strategic context — the bigger picture */}
       {/* Halodoc Reference */}
       <div className="halodoc-box">
         <div className="halodoc-box-title">Strategic Reference — The Halodoc Model</div>

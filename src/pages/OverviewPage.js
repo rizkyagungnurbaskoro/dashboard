@@ -1,6 +1,7 @@
 import React from 'react';
 import KPICard from '../components/KPICard';
 import Callout from '../components/Callout';
+import GlossaryStrip from '../components/GlossaryStrip';
 import SentimentBar from '../components/charts/SentimentBar';
 import { VOC_OVERVIEW, VOB_CARDS, COMP_GAP } from '../data/constants';
 
@@ -70,18 +71,26 @@ export default function OverviewPage() {
         <div className="data-badge">234,807 VOB responses &nbsp;|&nbsp; 10,149 VOC reviews</div>
       </div>
 
-      {/* KPI Cards */}
+      {/* Glossary — sits at top so any audience can decode the terms */}
+      <GlossaryStrip />
+
+      {/* Layer 1: Context */}
+      <p className="narrative">
+        This dashboard analyses <strong>234,807 NPS and CES survey responses</strong> (Voice of Business) and <strong>10,149 app store reviews</strong> (Voice of Customer) for the Hotlink app between January 2025 and March 2026. The analysis covers four telco apps in the Malaysian market — CelcomDigi, Hotlink, MyYes, and U Mobile. The core question: <strong>where is Hotlink winning, where is it losing, and what should the product team fix first?</strong>
+      </p>
+
+      {/* Layer 2: Landscape — Market-level KPIs */}
       <div className="section">
-        <div className="section-label">Summary — Hotlink</div>
+        <div className="section-label">Market Position — Hotlink at a Glance</div>
         <div className="grid-4">
-          <KPICard value="2.94" label="App Store Rating" sub="out of 5.0 — 3,228 reviews" color="amber" />
-          <KPICard value="+26.3" label="Net Sentiment Score" sub="Positive minus Negative %" color="green" />
-          <KPICard value="46.6%" label="Positive Reviews" sub="1 in 2 reviews is positive" color="green" />
-          <KPICard value="62.8" label="VOB Overall NPS" sub="Hotlink — all journeys combined" color="amber" />
+          <KPICard value="2.94 / 5" label="App Store Rating" sub="3,228 public reviews — Google Play &amp; App Store" color="amber" />
+          <KPICard value="+26.3" label="Net Sentiment Score" sub="Positive reviews minus Negative reviews. Positive = more fans than critics." color="green" />
+          <KPICard value="46.6%" label="Positive Reviews" sub="Nearly 1 in 2 customers leaves a positive review" color="green" />
+          <KPICard value="NPS 62.8" label="Customer Loyalty Score" sub="Scale: –100 to +100. Above 50 is strong. Based on 234,807 survey responses." color="amber" />
         </div>
       </div>
 
-      {/* Competitive Gap */}
+      {/* Layer 2: Competitive Landscape */}
       <div className="section">
         <div className="section-label">Competitive Landscape</div>
         <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
@@ -100,8 +109,27 @@ export default function OverviewPage() {
             </thead>
             <tbody>
               {COMP_GAP.map(r => (
-                <tr key={r.competitor} style={r.risk === 'High' ? { background: 'rgba(232,64,64,0.03)' } : {}}>
-                  <td style={{ fontWeight: 600 }}>{r.competitor}</td>
+                <tr key={r.competitor} style={r.risk === 'High' ? {
+                  background: 'rgba(232,64,64,0.06)',
+                  outline: '1px solid rgba(232,64,64,0.2)',
+                } : {}}>
+                  <td style={{ fontWeight: 600 }}>
+                    {r.competitor}
+                    {r.risk === 'High' && (
+                      <span style={{
+                        marginLeft: 8,
+                        fontSize: 10,
+                        fontWeight: 700,
+                        padding: '1px 6px',
+                        borderRadius: 3,
+                        background: 'var(--red-dim)',
+                        border: '1px solid var(--red-border)',
+                        color: 'var(--red)',
+                        fontFamily: 'JetBrains Mono',
+                        verticalAlign: 'middle',
+                      }}>CLOSEST RIVAL</span>
+                    )}
+                  </td>
                   <td className="mono" style={{ color: r.comp < 2 ? 'var(--red)' : r.comp < 2.5 ? 'var(--amber)' : 'var(--green)' }}>{r.comp.toFixed(2)}</td>
                   <td className="mono" style={{ color: 'var(--green)' }}>{r.maxis.toFixed(2)}</td>
                   <td className="mono" style={{ color: r.gap < 0.2 ? 'var(--amber)' : 'var(--green)' }}>+{r.gap.toFixed(2)}</td>
@@ -122,9 +150,38 @@ export default function OverviewPage() {
         />
       </div>
 
-      {/* VOC × VOB Signal Alignment */}
+      {/* Layer 2: VOC + VOB side by side — still high-level, not journey-specific */}
+      <div className="section grid-2">
+        <SentimentBar
+          data={VOC_OVERVIEW}
+          title="Review Sentiment by App"
+          sub="Positive / Neutral / Negative breakdown — app store reviews"
+        />
+
+        {/* VOB NPS Cards */}
+        <div>
+          <div className="section-label">Customer Loyalty Score (NPS) — by App and Category</div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+            {VOB_CARDS.map((c, i) => (
+              <div key={i} className="card" style={{ ...npsCardBorder(c.nps), padding: 16 }}>
+                <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 8 }}>{c.source} — {c.category}</div>
+                <div style={{ fontFamily: 'JetBrains Mono', fontSize: 36, fontWeight: 600, color: npsColor(c.nps), lineHeight: 1, marginBottom: 6 }}>{c.nps.toFixed(1)}</div>
+                <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>Detractor: <span style={{ color: 'var(--red)', fontFamily: 'JetBrains Mono' }}>{c.detractor}%</span></div>
+                <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 6, background: 'var(--red-dim)', border: '1px solid var(--red-border)', borderRadius: 4, padding: '3px 8px', display: 'inline-block' }}>{c.worst}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Layer 3: SO WHAT — Signal alignment synthesis at the end */}
       <div className="section">
-        <div className="section-label">VOC × VOB Signal Alignment — Where Both Sources Agree</div>
+        <div className="section-label">Where Public Reviews and Internal Surveys Tell the Same Story</div>
+        <p className="narrative" style={{ marginBottom: 16 }}>
+          The table below shows where both data sources independently reach the same conclusion.
+          When app store reviews (what customers say publicly) and NPS surveys (what customers say when asked directly)
+          agree — the finding is reliable, not an artefact of one method.
+        </p>
         <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
           {/* Column headers */}
           <div style={{
@@ -134,7 +191,12 @@ export default function OverviewPage() {
             borderBottom: '1px solid var(--border)',
             padding: '10px 16px',
           }}>
-            {['Problem', 'VOC Signal (App Store Reviews)', 'VOB Signal (NPS / CES Surveys)', 'Aligned Conclusion'].map((h, i) => (
+            {[
+              'Problem',
+              'App Store Reviews say… (10,149 public reviews)',
+              'Internal NPS Surveys say… (234,807 responses)',
+              'What this means',
+            ].map((h, i) => (
               <div key={i} style={{
                 fontSize: 11,
                 fontWeight: 600,
@@ -210,30 +272,6 @@ export default function OverviewPage() {
         </div>
         <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 8, fontStyle: 'italic' }}>
           VOC source: 10,149 app store reviews — Jan 2025 to Mar 2026. VOB source: 234,807 NPS/CES survey responses — Jan 2025 to Mar 2026.
-        </div>
-      </div>
-
-      {/* Charts row */}
-      <div className="section grid-2">
-        <SentimentBar
-          data={VOC_OVERVIEW}
-          title="Review Sentiment by App"
-          sub="Positive / Neutral / Negative breakdown — app store reviews"
-        />
-
-        {/* VOB NPS Cards */}
-        <div>
-          <div className="section-label">VOB NPS by Source and Category</div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
-            {VOB_CARDS.map((c, i) => (
-              <div key={i} className="card" style={{ ...npsCardBorder(c.nps), padding: 16 }}>
-                <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 8 }}>{c.source} — {c.category}</div>
-                <div style={{ fontFamily: 'JetBrains Mono', fontSize: 36, fontWeight: 600, color: npsColor(c.nps), lineHeight: 1, marginBottom: 6 }}>{c.nps.toFixed(1)}</div>
-                <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>Detractor: <span style={{ color: 'var(--red)', fontFamily: 'JetBrains Mono' }}>{c.detractor}%</span></div>
-                <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 6, background: 'var(--red-dim)', border: '1px solid var(--red-border)', borderRadius: 4, padding: '3px 8px', display: 'inline-block' }}>{c.worst}</div>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </div>
